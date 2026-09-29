@@ -19,7 +19,7 @@ export class CouponDataDto {
   @IsString()
   name!: string;
   @ApiProperty({
-    example: '현장 기념품 1개 교환',
+    example: '제휴 매장 할인 쿠폰',
     description: '발급 당시 쿠폰 혜택',
   })
   @IsString()
@@ -51,7 +51,7 @@ export class CouponResponseDto {
     example: {
       id: 'ddbb4f77-677d-49ec-b35c-51ec5dafb5c6',
       name: '졸업전시 방문 기념 쿠폰',
-      benefitDescription: '현장 기념품 1개 교환',
+      benefitDescription: '제휴 매장 할인 쿠폰',
       status: 'ISSUED',
       issuedAt: '2026-11-20T05:35:00.000Z',
       expiresAt: '2026-11-23T09:00:00.000Z',
