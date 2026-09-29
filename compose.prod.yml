@@ -1,0 +1,14 @@
+name: nexus-production
+services:
+  api:
+    image: ${API_IMAGE:?Set API_IMAGE to the published image digest}
+    env_file: .env.production
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+    ports:
+      - '127.0.0.1:4000:4000'
+    volumes:
+      - ./certs:/app/certs:ro
+    restart: unless-stopped
+    stop_grace_period: 30s
