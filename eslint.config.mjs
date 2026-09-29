@@ -25,11 +25,18 @@ export default tseslint.config(
     },
   },
   {
+    files: ['**/*.spec.ts', 'test/**/*.ts'],
+    rules: {
+      // Jest asymmetric matchers are typed as any by @types/jest.
+      '@typescript-eslint/no-unsafe-assignment': 'off',
+    },
+  },
+  {
     rules: {
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-floating-promises': 'warn',
       '@typescript-eslint/no-unsafe-argument': 'warn',
-      "prettier/prettier": ["error", { endOfLine: "auto" }],
+      'prettier/prettier': ['error', { endOfLine: 'lf' }],
     },
   },
 );
