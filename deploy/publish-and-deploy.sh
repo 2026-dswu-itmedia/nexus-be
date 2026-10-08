@@ -47,6 +47,7 @@ bash "$release_dir/deploy.sh" "$RELEASE_SHA" "$release_dir/image.tar.gz" "$relea
 SCRIPT
 )"
 remote_script="export RELEASE_SHA='$sha' ARTIFACT_BUCKET='$bucket'"$'\n'"$remote_script"
+remote_script="$(printf "bash -s <<'NEXUS_SSM_BASH'\n%s\nNEXUS_SSM_BASH\n" "$remote_script")"
 jq -n --arg command "$remote_script" --arg instance "$instance" \
   '{DocumentName:"AWS-RunShellScript",InstanceIds:[$instance],Comment:"Deploy verified Nexus API image",TimeoutSeconds:1200,Parameters:{commands:[$command],executionTimeout:["1200"]}}' > ssm-request.json
 command_id="$(aws ssm send-command --cli-input-json file://ssm-request.json --region "$region" --query 'Command.CommandId' --output text)"
