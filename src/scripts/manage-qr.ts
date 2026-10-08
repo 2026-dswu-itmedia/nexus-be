@@ -19,14 +19,10 @@ async function main() {
     url = new URL(argument);
     if (!['http:', 'https:'].includes(url.protocol))
       throw new Error('Frontend URL must use HTTP or HTTPS');
-    starts = new Date(process.env.COUPON_ISSUANCE_STARTS_AT ?? '');
+    starts = new Date();
     ends = new Date(process.env.COUPON_ISSUANCE_ENDS_AT ?? '');
-    if (
-      !Number.isFinite(starts.getTime()) ||
-      !Number.isFinite(ends.getTime()) ||
-      starts >= ends
-    )
-      throw new Error('Configure valid coupon issuance dates first');
+    if (!Number.isFinite(ends.getTime()) || starts >= ends)
+      throw new Error('Configure a future coupon issuance end date first');
   }
   await dataSource.initialize();
   try {

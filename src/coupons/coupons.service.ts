@@ -52,13 +52,10 @@ export class CouponsService {
       const existing = await manager.findOneBy(Coupon, { visitorId });
       if (existing)
         return { created: false, response: this.serialize(existing) };
-      const starts = new Date(
-        this.config.getOrThrow<string>('COUPON_ISSUANCE_STARTS_AT'),
-      );
       const ends = new Date(
         this.config.getOrThrow<string>('COUPON_ISSUANCE_ENDS_AT'),
       );
-      if (now < starts || now >= ends)
+      if (now >= ends)
         throw apiError(
           409,
           'COUPON_ISSUANCE_CLOSED',

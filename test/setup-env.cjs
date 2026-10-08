@@ -15,7 +15,6 @@ Object.assign(process.env, {
   TRUST_PROXY_HOPS: '0',
   COUPON_NAME: '테스트 쿠폰',
   COUPON_BENEFIT_DESCRIPTION: '테스트 기념품',
-  COUPON_ISSUANCE_STARTS_AT: new Date(Date.now() - 86400000).toISOString(),
   COUPON_ISSUANCE_ENDS_AT: new Date(Date.now() + 86400000).toISOString(),
   COUPON_EXPIRES_AT: new Date(Date.now() + 172800000).toISOString(),
 });

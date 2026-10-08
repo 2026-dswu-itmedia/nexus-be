@@ -52,14 +52,10 @@ export function validateEnvironment(env: Record<string, unknown>) {
     if (!['http:', 'https:'].includes(url.protocol) || url.origin !== origin)
       throw new Error('CORS_ORIGINS must contain exact origins');
   }
-  const starts = date('COUPON_ISSUANCE_STARTS_AT');
   const ends = date('COUPON_ISSUANCE_ENDS_AT');
   const expires = date('COUPON_EXPIRES_AT');
-  if (
-    Date.parse(starts) >= Date.parse(ends) ||
-    Date.parse(ends) > Date.parse(expires)
-  ) {
-    throw new Error('Coupon dates must satisfy starts < ends <= expires');
+  if (Date.parse(ends) > Date.parse(expires)) {
+    throw new Error('Coupon dates must satisfy ends <= expires');
   }
   const name = value('COUPON_NAME');
   const benefit = value('COUPON_BENEFIT_DESCRIPTION');
@@ -91,7 +87,6 @@ export function validateEnvironment(env: Record<string, unknown>) {
       'SWAGGER_ENABLED',
       nodeEnv === 'production' ? 'false' : 'true',
     ),
-    COUPON_ISSUANCE_STARTS_AT: starts,
     COUPON_ISSUANCE_ENDS_AT: ends,
     COUPON_EXPIRES_AT: expires,
     COUPON_NAME: name,
