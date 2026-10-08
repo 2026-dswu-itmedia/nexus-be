@@ -21,7 +21,7 @@ export class VisitorSessionsController {
 
   @Post()
   @Header('Cache-Control', 'no-store')
-  @Throttle({ default: { limit: 60, ttl: 60000 } })
+  @Throttle({ default: { limit: 180, ttl: 60000 } })
   @ApiOperation({
     summary: '방문자 세션 발급',
     description:

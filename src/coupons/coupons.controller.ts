@@ -33,7 +33,7 @@ export class CouponsController {
 
   @Post()
   @Header('Cache-Control', 'no-store')
-  @Throttle({ default: { limit: 120, ttl: 60000 } })
+  @Throttle({ default: { limit: 180, ttl: 60000 } })
   @ApiOperation({
     summary: '현장 QR 인증 및 쿠폰 발급',
     description:

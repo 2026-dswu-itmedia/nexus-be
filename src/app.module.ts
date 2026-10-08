@@ -29,7 +29,7 @@ import { CouponsModule } from './coupons/coupons.module';
           DB_SSL_CA_PATH: config.get('DB_SSL_CA_PATH'),
         }),
     }),
-    ThrottlerModule.forRoot([{ ttl: 60000, limit: 300 }]),
+    ThrottlerModule.forRoot([{ ttl: 60000, limit: 600 }]),
     VisitorSessionsModule,
     ReviewsModule,
     CouponsModule,

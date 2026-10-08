@@ -36,7 +36,7 @@ export class ReviewsController {
   @Post()
   @UseGuards(VisitorSessionGuard)
   @ApiCookieAuth()
-  @Throttle({ default: { limit: 30, ttl: 60000 } })
+  @Throttle({ default: { limit: 180, ttl: 60000 } })
   @ApiOperation({
     summary: '작품 감상평 작성',
     description:

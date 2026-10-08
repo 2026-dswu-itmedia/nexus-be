@@ -326,7 +326,7 @@ describe('Exhibition API (real MySQL)', () => {
   });
   it('returns 429 after the configured session rate limit', async () => {
     const cookie = await session();
-    for (let i = 0; i < 59; i++)
+    for (let i = 0; i < 179; i++)
       await request(server)
         .post('/api/visitor-sessions')
         .set('Cookie', cookie)
