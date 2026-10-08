@@ -6,3 +6,5 @@ coverage
 test
 *.log
 .codex*
+.tmp
+.temp
